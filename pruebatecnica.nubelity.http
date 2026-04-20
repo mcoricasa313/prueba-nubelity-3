@@ -1,0 +1,6 @@
+@pruebatecnica.nubelity_HostAddress = http://localhost:5227
+
+GET {{pruebatecnica.nubelity_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

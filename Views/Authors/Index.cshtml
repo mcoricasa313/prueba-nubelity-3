@@ -1,0 +1,43 @@
+@model IReadOnlyList<Author>
+@{
+    ViewData["Title"] = "Autores";
+}
+<h1>Autores</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Libros</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var a in Model)
+    {
+        <tr>
+            <td>@a.Name</td>
+            <td>
+                @if (a.Books.Count == 0)
+                {
+                    <span>—</span>
+                }
+                else
+                {
+                    <ul>
+                        @foreach (var b in a.Books)
+                        {
+                            <li>@b.Title (@b.PublicationYear)</li>
+                        }
+                    </ul>
+                }
+            </td>
+            <td>
+                <form asp-action="Delete" asp-route-id="@a.Id" method="post" style="display:inline">
+                    @Html.AntiForgeryToken()
+                    <button type="submit">Eliminar (cascade)</button>
+                </form>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>

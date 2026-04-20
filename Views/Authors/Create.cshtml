@@ -1,0 +1,14 @@
+@model pruebatecnica.nubelity.Models.Dtos.AuthorCreateDto
+@{
+    ViewData["Title"] = "Nuevo autor";
+}
+<h1>Nuevo autor</h1>
+<form asp-action="Create" method="post">
+    @Html.AntiForgeryToken()
+    <div>
+        <label asp-for="Name"></label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+    <button type="submit">Guardar</button>
+</form>

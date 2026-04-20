@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Libros</title>
+    <style>
+        body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 960px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: left; }
+        nav a { margin-right: 1rem; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a asp-controller="Authors" asp-action="Index">Autores</a>
+        <a asp-controller="Authors" asp-action="Create">Nuevo autor</a>
+    </nav>
+    <main>
+        @RenderBody()
+    </main>
+</body>
+</html>

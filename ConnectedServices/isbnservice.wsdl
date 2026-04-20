@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+                  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+                  xmlns:xs="http://www.w3.org/2001/XMLSchema"
+                  xmlns:tns="http://webservices.daehosting.com/ISBN"
+                  targetNamespace="http://webservices.daehosting.com/ISBN"
+                  name="ISBNService">
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://webservices.daehosting.com/ISBN">
+      <xs:element name="IsValidISBN13">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="sISBN" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="IsValidISBN13Response">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="IsValidISBN13Result" type="xs:boolean" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="IsValidISBN10">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="sISBN" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="IsValidISBN10Response">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="IsValidISBN10Result" type="xs:boolean" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="IsValidISBN13SoapIn">
+    <wsdl:part name="parameters" element="tns:IsValidISBN13" />
+  </wsdl:message>
+  <wsdl:message name="IsValidISBN13SoapOut">
+    <wsdl:part name="parameters" element="tns:IsValidISBN13Response" />
+  </wsdl:message>
+  <wsdl:message name="IsValidISBN10SoapIn">
+    <wsdl:part name="parameters" element="tns:IsValidISBN10" />
+  </wsdl:message>
+  <wsdl:message name="IsValidISBN10SoapOut">
+    <wsdl:part name="parameters" element="tns:IsValidISBN10Response" />
+  </wsdl:message>
+  <wsdl:portType name="ISBNServiceSoap">
+    <wsdl:operation name="IsValidISBN13">
+      <wsdl:input message="tns:IsValidISBN13SoapIn" />
+      <wsdl:output message="tns:IsValidISBN13SoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="IsValidISBN10">
+      <wsdl:input message="tns:IsValidISBN10SoapIn" />
+      <wsdl:output message="tns:IsValidISBN10SoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ISBNServiceSoap" type="tns:ISBNServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="IsValidISBN13">
+      <soap:operation soapAction="http://webservices.daehosting.com/ISBN/IsValidISBN13" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsValidISBN10">
+      <soap:operation soapAction="http://webservices.daehosting.com/ISBN/IsValidISBN10" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="ISBNService">
+    <wsdl:port name="ISBNServiceSoap" binding="tns:ISBNServiceSoap">
+      <soap:address location="http://webservices.daehosting.com/services/isbnservice.wso" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>
